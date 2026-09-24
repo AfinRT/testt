@@ -1,32 +1,23 @@
-// named export
-// export function Heading(){
-//   return <h1>HEADINGG</h1>
-// }
-
-// function Heading(props){
-//   console.log(props);
-//   return <h1>HEADINGG {props.title} {props.description}</h1>
-// }
-
-const headingStyle = {
-  // color: 'red',
-  // fontSize: '30px',
-}
-
-function Heading({ title, description, onShowAlert }) {
+function Heading({ label, title, description, position = "", children }) {
   return (
-    <>
-      <h1 style={headingStyle} className="text-blue-500">HEADINGG {title} {description}</h1>
-      {onShowAlert &&
-        <button className='counter' onClick={onShowAlert}>clcik me</button> 
-      }
-    </>
-  )
+    <div className={position}>
+      <div className="flex flex-col gap-3">
+        <p className="block text-xs font-bold uppercase tracking-[0.2em] text-blue-600 sm:text-sm">
+          {label}
+        </p>
+
+        <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+          {title}
+        </h2>
+
+        <p className="text-sm leading-relaxed text-slate-500 sm:text-base">
+          {description}
+        </p>
+      </div>
+
+      {children && <div className="mt-5 flex justify-center">{children}</div>}
+    </div>
+  );
 }
 
-// write with arrow function
-// const Heading = () => {
-// 	return <h1>HEADINGG</h1>
-// }
-
-export default Heading
+export default Heading;

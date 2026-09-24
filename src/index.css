@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@layer components {
+  .icon-footer {
+    @apply w-8 h-8 bg-dark-custom text-white rounded-full flex items-center justify-center p-2;
+  }
+
+  .nav-link {
+    @apply hover:text-blue-700 hover:font-semibold transition-opacity whitespace-nowrap;
+  }
+}
+
+@theme {
+  --background-image-blue-custom: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #111827 100%
+  );
+  --color-dark-custom: rgba(255, 255, 255, 0.08);
+  --background-image-violet-gradient: linear-gradient(
+    135deg,
+    #7c3aed 0%,
+    #06b6d4 100%
+  );
+  --background-image-violett-gradient: linear-gradient(
+    135deg,
+    #6d28d9 0%,
+    #0891b2 100%
+  );
+  --font-inter: "Inter", sans-serif;
+}

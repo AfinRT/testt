@@ -1,51 +1,53 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from "react";
 
-const BASE_URL = import.meta.env.VITE_API_URL
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 function useFetch(endpoint = null) {
-  const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(endpoint !== null)
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(endpoint !== null);
 
   // GET — ambil data saat mount (hanya jika endpoint diberikan)
   useEffect(() => {
-    if (!endpoint) return
+    if (!endpoint) return;
     fetch(`${BASE_URL}${endpoint}`)
       .then((res) => res.json())
       .then((json) => {
-        setData(json)
-        setLoading(false)
-      })
-  }, [endpoint])
+        setData(json);
+        setLoading(false);
+      });
+  }, [endpoint]);
 
   // POST
   async function post(path, body) {
     const res = await fetch(`${BASE_URL}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-    })
-    return res.json()
+    });
+    return res.json();
   }
 
   // PUT
   async function put(path, body) {
     const res = await fetch(`${BASE_URL}${path}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-    })
-    return res.json()
+    });
+    return res.json();
   }
 
   // DELETE
   async function del(path) {
     const res = await fetch(`${BASE_URL}${path}`, {
-      method: 'DELETE',
-    })
-    return res.json()
+      method: "DELETE",
+    });
+    // Handle empty response body
+    const text = await res.text();
+    return text ? JSON.parse(text) : { success: true };
   }
 
-  return { data, loading, post, put, del }
+  return { data, loading, post, put, del };
 }
 
-export default useFetch
+export default useFetch;

@@ -1,15 +1,16 @@
-import { useState} from "react";
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleRoute from "./components/RoleRoute";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
-import AdminPanel from "./pages/AdminPanel";
 import Users from "./pages/Users";
+import Products from "./pages/Products";
+import DetailProduct from "./pages/DetailProduct";
+import DataProducts from "./pages/DataProduct";
 import useFetch from "./hooks/useFetch";
+import Footer from "./components/footer";
 
 // "database" dummy — di aplikasi nyata ini dari server
 function App() {
@@ -31,8 +32,7 @@ function App() {
       }
 
       const userData = {
-        username: data.username,
-        email: data.email,
+        username: data.username || username,
         role: data.role,
         token: data.accessToken,
       };
@@ -57,36 +57,33 @@ function App() {
       <div className="py-10 px-4">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login onLogin={login} />} />
-
-          {/* Butuh login */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard user={user} />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/products" element={<Products />} />
+          <Route path="/detailproducts/:id" element={<DetailProduct />} />
 
           <Route
             path="/users"
             element={
               <ProtectedRoute>
-                <Users/>
+                <Users />
               </ProtectedRoute>
             }
           />
 
+          <Route
+            path="/data-product"
+            element={
+              <ProtectedRoute>
+                <DataProducts user={user} />
+              </ProtectedRoute>
+            }
+          />
           {/* Butuh login DAN role admin (berlapis) */}
           <Route
             path="/admin"
             element={
               <ProtectedRoute>
-                <RoleRoute role={user?.role} izin="admin">
-                  <AdminPanel />
-                </RoleRoute>
+                <RoleRoute role={user?.role} izin="admin"></RoleRoute>
               </ProtectedRoute>
             }
           />
@@ -101,6 +98,7 @@ function App() {
           />
         </Routes>
       </div>
+      <Footer />
     </div>
   );
 }
